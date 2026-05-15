@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Form Autofill Extension",
+  "description": "Autofill forms by matching field labels, table headers, XPath signatures, and saved keyword/value pairs.",
+  "version": "1.0.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Universal Autofill",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
