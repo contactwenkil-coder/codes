@@ -1,0 +1,52 @@
+#ufa-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#ufa-panel button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #fff;
+  background: #1a56db;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(26, 86, 219, 0.35);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#ufa-panel button:hover { background: #1648c0; }
+#ufa-panel button:disabled { cursor: wait; opacity: 0.72; }
+
+#ufa-toast {
+  max-width: 360px;
+  color: #f9fafb;
+  background: #111827;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  line-height: 1.45;
+  font-size: 12px;
+}
+
+#ufa-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ufa-filled {
+  outline: 2px solid #22c55e !important;
+  background-color: #f0fdf4 !important;
+  transition: background-color 0.4s ease, outline 0.4s ease;
+}

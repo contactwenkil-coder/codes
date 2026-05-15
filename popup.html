@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Universal Autofill</title>
+    <link rel="stylesheet" href="src/popup.css">
+  </head>
+  <body>
+    <header>
+      <h1>Universal Autofill</h1>
+      <p>Store keyword/value rows locally, then match them against labels, table headers, headings, and XPath mappings.</p>
+    </header>
+
+    <section class="actions">
+      <button id="runAutofill" type="button">Autofill current tab</button>
+      <button id="scanFields" type="button" class="secondary">Scan fields</button>
+    </section>
+
+    <section class="settings">
+      <label><input id="autoFill" type="checkbox"> Auto-fill when pages load</label>
+      <label><input id="learnFromManualInput" type="checkbox"> Learn XPath mappings from manual edits</label>
+      <label><input id="showButton" type="checkbox"> Show page floating button</label>
+    </section>
+
+    <section>
+      <h2>Add keyword data</h2>
+      <form id="recordForm">
+        <label>
+          Keywords / aliases
+          <textarea id="keywords" rows="3" placeholder="email, email address, work email"></textarea>
+        </label>
+        <label>
+          Value to insert
+          <textarea id="value" rows="3" placeholder="person@example.com"></textarea>
+        </label>
+        <button type="submit">Save row</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Stored rows</h2>
+        <button id="exportData" type="button" class="link">Export JSON</button>
+      </div>
+      <div id="records"></div>
+    </section>
+
+    <section>
+      <h2>Last scan</h2>
+      <pre id="scanOutput">No scan yet.</pre>
+    </section>
+
+    <script src="src/popup.js"></script>
+  </body>
+</html>
